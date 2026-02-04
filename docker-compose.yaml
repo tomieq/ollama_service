@@ -1,0 +1,25 @@
+networks:
+  home-network:
+    name: home-network
+
+services:
+
+  ollama:
+    image: docker.io/ollama/ollama:0.15.2
+    ports:
+      - 8090:11434
+    volumes:
+      - ./data:/root/.ollama
+      - ./entrypoint.sh:/entrypoint.sh
+    container_name: ollama
+    hostname: ollama
+    pull_policy: missing
+    tty: true
+    restart: always
+    entrypoint: ["/usr/bin/bash", "/entrypoint.sh"]
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+      - OLLAMA_HOST=0.0.0.0
+    networks:
+      - home-network
+
