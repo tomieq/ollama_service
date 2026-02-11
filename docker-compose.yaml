@@ -13,7 +13,6 @@ services:
       - ./entrypoint.sh:/entrypoint.sh
     container_name: ollama
     hostname: ollama
-    pull_policy: missing
     tty: true
     restart: always
     entrypoint: ["/usr/bin/bash", "/entrypoint.sh"]
